@@ -49,14 +49,14 @@ typedef struct i8080 {
 	u32 cycle_count;
 	u32 instr_count;
 
-	IOReadHandler  PortRead;
-	IOWriteHandler PortWrite;
-
 	MemoryReadHandler  MemRead;
 	MemoryWriteHandler MemWrite;
-	
-	u8* memory;
+
+	IOReadHandler  PortRead;
+	IOWriteHandler PortWrite;
 } i8080;
+
+// @Todo: Explicitly inline these. 
 
 void i8080_Init(i8080* c);
 void i8080_Execute(i8080* c);
@@ -92,8 +92,8 @@ void i8080_PopPSW(i8080* c);
 void i8080_Shld(i8080* c, u16 addr);
 void i8080_Lhld(i8080* c, u16 addr);
 
-void i8080_Inr(i8080* c, u8* reg);
-void i8080_Dcr(i8080* c, u8* reg);
+u8 i8080_Inr(i8080* c, u8 reg);
+u8 i8080_Dcr(i8080* c, u8 reg);
 
 void i8080_Rlc(i8080* c); 
 void i8080_Rrc(i8080* c); 

@@ -12,7 +12,7 @@ set compiler_flags=/nologo /DEBUG /W3 /wd4996 /Zi /FC /Feinvaders.exe
 set libs=/link %SDL%\lib\x64\SDL2.lib opengl32.lib
 
 pushd %loc%
-cl %compiler_flags% ..\src\gl40.c ..\src\i8080.c ..\src\invaders.c %includes% %libs% 
+cl %compiler_flags% ..\src\i8080.c ..\src\invaders.c %includes% %libs% 
 popd
 
 

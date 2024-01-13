@@ -1,7 +1,5 @@
 #include "i8080.h"
 
-#define MEM_OLD 0
-
 u32 ZPS_table[256];
 
 u8 opcode_cycles[256] = {
@@ -85,11 +83,7 @@ void i8080_Execute(i8080* c)
 		c->halted = 0;
 	} else {
 		if (c->halted) return; 
-#if MEM_OLD
-		opcode = c->memory[c->PC++];
-#else
 		opcode = c->MemRead(c->PC++);
-#endif
 	}
 
 	if (c->interrupt_enabled && c->interrupt_pending) {
@@ -129,53 +123,36 @@ void i8080_Execute(i8080* c)
 		case 0x21: c->HL.w = Op16(c); break; // LXI H,  data16
 		case 0x31: c->SP   = Op16(c); break; // LXI SP, data16
 
-#if MEM_OLD
-		case 0x02: c->memory[c->BC.w] = c->A; break; // STAX B
-		case 0x12: c->memory[c->DE.w] = c->A; break; // STAX D
-		case 0x0a: c->A = c->memory[c->BC.w]; break; // LDAX B
-		case 0x1a: c->A = c->memory[c->DE.w]; break; // LDAX D
-#else
 		case 0x02: c->MemWrite(c->BC.w, c->A); break; // STAX B
 		case 0x12: c->MemWrite(c->DE.w, c->A); break; // STAX D
 		case 0x0a: c->A = c->MemRead(c->BC.w); break; // LDAX B
 		case 0x1a: c->A = c->MemRead(c->DE.w); break; // LDAX D
-#endif
+
 		case 0x22: i8080_Shld(c, Op16(c)); break; // SHLD addr
 		case 0x2a: i8080_Lhld(c, Op16(c)); break; // LHLD addr
 
-#if MEM_OLD
-		case 0x32: c->memory[Op16(c)] = c->A;  break; // STA addr
-		case 0x3a: c->A = c->memory[Op16(c)];  break; // LDA addr
-#else
 		case 0x32: c->MemWrite(Op16(c), c->A);  break; // STA addr
 		case 0x3a: c->A = c->MemRead(Op16(c));     break; // LDA addr
-#endif
-		case 0x04: i8080_Inr(c, &c->BC.h); break; // INR B
-		case 0x0c: i8080_Inr(c, &c->BC.l); break; // INR C
-		case 0x14: i8080_Inr(c, &c->DE.h); break; // INR D
-		case 0x1c: i8080_Inr(c, &c->DE.l); break; // INR E
-		case 0x24: i8080_Inr(c, &c->HL.h); break; // INR H
-		case 0x2c: i8080_Inr(c, &c->HL.l); break; // INR L
-		case 0x3c: i8080_Inr(c, &c->A);    break; // INR A
-#if MEM_OLD
-		// @Todo: Inr and Dcr need to return a value rather than modifying parameter directly.
-		case 0x34: i8080_Inr(c, &(c->memory[c->HL.w])); break; // INR M
-#else 
-		case 0x34: i8080_Inr(c, &(c->memory[c->HL.w])); break; // INR M
-#endif
 
-		case 0x05: i8080_Dcr(c, &c->BC.h); break; // DCR B
-		case 0x0d: i8080_Dcr(c, &c->BC.l); break; // DCR C
-		case 0x15: i8080_Dcr(c, &c->DE.h); break; // DCR D
-		case 0x1d: i8080_Dcr(c, &c->DE.l); break; // DCR E
-		case 0x25: i8080_Dcr(c, &c->HL.h); break; // DCR H
-		case 0x2d: i8080_Dcr(c, &c->HL.l); break; // DCR L
-		case 0x3d: i8080_Dcr(c, &c->A);    break; // DCR A 
-#if MEM_OLD
-		case 0x35: i8080_Dcr(c, &(c->memory[c->HL.w])); break; // Dcr M
-#else
-		case 0x35: i8080_Dcr(c, &(c->memory[c->HL.w])); break; // Dcr M
-#endif
+		case 0x04: c->BC.h = i8080_Inr(c, c->BC.h); break; // INR B
+		case 0x0c: c->BC.l = i8080_Inr(c, c->BC.l); break; // INR C
+		case 0x14: c->DE.h = i8080_Inr(c, c->DE.h); break; // INR D
+		case 0x1c: c->DE.l = i8080_Inr(c, c->DE.l); break; // INR E
+		case 0x24: c->HL.h = i8080_Inr(c, c->HL.h); break; // INR H
+		case 0x2c: c->HL.l = i8080_Inr(c, c->HL.l); break; // INR L
+		case 0x3c: c->A    = i8080_Inr(c, c->A);    break; // INR A
+		case 0x34: c->MemWrite(c->HL.w, 
+			i8080_Inr(c, c->MemRead(c->HL.w))); break; // INR M
+
+		case 0x05: c->BC.h = i8080_Dcr(c, c->BC.h); break; // DCR B
+		case 0x0d: c->BC.l = i8080_Dcr(c, c->BC.l); break; // DCR C
+		case 0x15: c->DE.h = i8080_Dcr(c, c->DE.h); break; // DCR D
+		case 0x1d: c->DE.l = i8080_Dcr(c, c->DE.l); break; // DCR E
+		case 0x25: c->HL.h = i8080_Dcr(c, c->HL.h); break; // DCR H
+		case 0x2d: c->HL.l = i8080_Dcr(c, c->HL.l); break; // DCR L
+		case 0x3d: c->A    = i8080_Dcr(c, c->A);    break; // DCR A
+		case 0x35: c->MemWrite(c->HL.w, 
+			i8080_Dcr(c, c->MemRead(c->HL.w))); break; // DCR M
 
 		case 0x03: c->BC.w++; break; // INX B
 		case 0x13: c->DE.w++; break; // INX D
@@ -214,11 +191,7 @@ void i8080_Execute(i8080* c)
 		case 0x44: c->BC.h = c->HL.h; break; 
 		case 0x45: c->BC.h = c->HL.l; break; 
 		case 0x47: c->BC.h = c->A; 	  break; 
-#if MEM_OLD
-		case 0x46: c->BC.h = c->memory[c->HL.w]; break; 
-#else 
 		case 0x46: c->BC.h = c->MemRead(c->HL.w); break; 
-#endif
 		// MOV C, reg8
 		case 0x48: c->BC.l = c->BC.h; break; 
 		case 0x49: c->BC.l = c->BC.l; break; 
@@ -227,11 +200,7 @@ void i8080_Execute(i8080* c)
 		case 0x4c: c->BC.l = c->HL.h; break;
 		case 0x4d: c->BC.l = c->HL.l; break;
 		case 0x4f: c->BC.l = c->A; 	  break;
-#if MEM_OLD
-		case 0x4e: c->BC.l = c->memory[c->HL.w]; break;
-#else
 		case 0x4e: c->BC.l = c->MemRead(c->HL.w); break;
-#endif
 		// MOV D, reg8
 		case 0x50: c->DE.h = c->BC.h; break;
 		case 0x51: c->DE.h = c->BC.l; break;
@@ -240,11 +209,7 @@ void i8080_Execute(i8080* c)
 		case 0x54: c->DE.h = c->HL.h; break;
 		case 0x55: c->DE.h = c->HL.l; break;
 		case 0x57: c->DE.h = c->A; 	  break;
-#if MEM_OLD
-		case 0x56: c->DE.h = c->memory[c->HL.w]; break;
-#else
 		case 0x56: c->DE.h = c->MemRead(c->HL.w); break;
-#endif
 		// MOV E, reg8
 		case 0x58: c->DE.l = c->BC.h; break;
 		case 0x59: c->DE.l = c->BC.l; break;
@@ -253,11 +218,7 @@ void i8080_Execute(i8080* c)
 		case 0x5c: c->DE.l = c->HL.h; break;
 		case 0x5d: c->DE.l = c->HL.l; break;
 		case 0x5f: c->DE.l = c->A; 	  break;
-#if MEM_OLD
-		case 0x5e: c->DE.l = c->memory[c->HL.w]; break;
-#else
 		case 0x5e: c->DE.l = c->MemRead(c->HL.w); break;
-#endif
 		// MOV H, reg8
 		case 0x60: c->HL.h = c->BC.h; break;
 		case 0x61: c->HL.h = c->BC.l; break;
@@ -266,11 +227,7 @@ void i8080_Execute(i8080* c)
 		case 0x64: c->HL.h = c->HL.h; break;
 		case 0x65: c->HL.h = c->HL.l; break;
 		case 0x67: c->HL.h = c->A; 	  break;
-#if MEM_OLD
-		case 0x66: c->HL.h = c->memory[c->HL.w]; break;
-#else
 		case 0x66: c->HL.h = c->MemRead(c->HL.w); break;
-#endif
 		// MOV L, reg8
 		case 0x68: c->HL.l = c->BC.h; break;
 		case 0x69: c->HL.l = c->BC.l; break;
@@ -279,17 +236,6 @@ void i8080_Execute(i8080* c)
 		case 0x6c: c->HL.l = c->HL.h; break;
 		case 0x6d: c->HL.l = c->HL.l; break;
 		case 0x6f: c->HL.l = c->A; 	  break;
-#if MEM_OLD
-		case 0x6e: c->HL.l = c->memory[c->HL.w]; break;
-		// MOV M, reg8
-		case 0x70: c->memory[c->HL.w] = c->BC.h; break;
-		case 0x71: c->memory[c->HL.w] = c->BC.l; break;
-		case 0x72: c->memory[c->HL.w] = c->DE.h; break;
-		case 0x73: c->memory[c->HL.w] = c->DE.l; break;
-		case 0x74: c->memory[c->HL.w] = c->HL.h; break;
-		case 0x75: c->memory[c->HL.w] = c->HL.l; break;
-		case 0x77: c->memory[c->HL.w] = c->A; 	 break;
-#else
 		case 0x6e: c->HL.l = c->MemRead(c->HL.w); break;
 		// MOV M, reg8
 		case 0x70: c->MemWrite(c->HL.w, c->BC.h); break;
@@ -299,7 +245,6 @@ void i8080_Execute(i8080* c)
 		case 0x74: c->MemWrite(c->HL.w, c->HL.h); break;
 		case 0x75: c->MemWrite(c->HL.w, c->HL.l); break;
 		case 0x77: c->MemWrite(c->HL.w, c->A); 	  break;
-#endif
 		// MOV A, reg8
 		case 0x78: c->A = c->BC.h; break;
 		case 0x79: c->A = c->BC.l; break;
@@ -308,11 +253,7 @@ void i8080_Execute(i8080* c)
 		case 0x7c: c->A = c->HL.h; break;
 		case 0x7d: c->A = c->HL.l; break;
 		case 0x7f: c->A = c->A;    break;
-#if MEM_OLD
-		case 0x7e: c->A = c->memory[c->HL.w]; break;
-#else 
 		case 0x7e: c->A = c->MemRead(c->HL.w); break;
-#endif
 
 		// MVI reg8, data8
 		case 0x06: c->BC.h = Op8(c); break; 
@@ -322,11 +263,7 @@ void i8080_Execute(i8080* c)
 		case 0x26: c->HL.h = Op8(c); break;
 		case 0x2e: c->HL.l = Op8(c); break;
 		case 0x3e: c->A    = Op8(c); break;
-#if MEM_OLD
-		case 0x36: c->memory[c->HL.w] = Op8(c); break; 
-#else 
 		case 0x36: c->MemWrite(c->HL.w, Op8(c)); break; 
-#endif
 		// ADD reg8
 		case 0x80: i8080_Add(c, c->BC.h, 0); break;
 		case 0x81: i8080_Add(c, c->BC.l, 0); break;
@@ -335,11 +272,7 @@ void i8080_Execute(i8080* c)
 		case 0x84: i8080_Add(c, c->HL.h, 0); break;
 		case 0x85: i8080_Add(c, c->HL.l, 0); break;
 		case 0x87: i8080_Add(c, c->A, 0); 	 break;
-#if MEM_OLD
-		case 0x86: i8080_Add(c, c->memory[c->HL.w], 0); break;
-#else
 		case 0x86: i8080_Add(c, c->MemRead(c->HL.w), 0); break;
-#endif
 		// ADI data8
 		case 0xc6: i8080_Add(c, Op8(c), 0); break; 
 
@@ -351,11 +284,7 @@ void i8080_Execute(i8080* c)
 		case 0x8c: i8080_Add(c, c->HL.h, c->flag_cy); break;
 		case 0x8d: i8080_Add(c, c->HL.l, c->flag_cy); break;
 		case 0x8f: i8080_Add(c, c->A, c->flag_cy);    break;
-#if MEM_OLD
-		case 0x8e: i8080_Add(c, c->memory[c->HL.w], c->flag_cy); break;
-#else
 		case 0x8e: i8080_Add(c, c->MemRead(c->HL.w), c->flag_cy); break;
-#endif
 		// ACI data8
 		case 0xce: i8080_Add(c, Op8(c), c->flag_cy); break; 
 
@@ -367,13 +296,8 @@ void i8080_Execute(i8080* c)
 		case 0x94: i8080_Sub(c, c->HL.h, 0); break;
 		case 0x95: i8080_Sub(c, c->HL.l, 0); break;
 		case 0x97: i8080_Sub(c, c->A, 0); break;
-#if MEM_OLD
-		case 0x96: 
-			i8080_Sub(c, c->memory[c->HL.w], 0);  break;
-#else
 		case 0x96: 
 			i8080_Sub(c, c->MemRead(c->HL.w), 0);  break;
-#endif
 		// SUI data8
 		case 0xd6: i8080_Sub(c, Op8(c), 0);  break; 
 
@@ -385,13 +309,8 @@ void i8080_Execute(i8080* c)
 		case 0x9c: i8080_Sub(c, c->HL.h, c->flag_cy); break;
 		case 0x9d: i8080_Sub(c, c->HL.l, c->flag_cy); break;
 		case 0x9f: i8080_Sub(c, c->A, c->flag_cy); 	  break;
-#if MEM_OLD
-		case 0x9e: 
-			i8080_Sub(c, c->memory[c->HL.w], c->flag_cy);  break;
-#else 
 		case 0x9e: 
 			i8080_Sub(c, c->MemRead(c->HL.w), c->flag_cy);  break;
-#endif
 		// SBI data8
 		case 0xde: i8080_Sub(c, Op8(c), c->flag_cy); break; 
 
@@ -403,13 +322,8 @@ void i8080_Execute(i8080* c)
 		case 0xa4: i8080_And(c, c->HL.h); break; 
 		case 0xa5: i8080_And(c, c->HL.l); break; 
 		case 0xa7: i8080_And(c, c->A); 	  break;  
-#if MEM_OLD
-		case 0xa6: 							  
-			i8080_And(c, c->memory[c->HL.w]);  break; 
-#else
 		case 0xa6: 							  
 			i8080_And(c, c->MemRead(c->HL.w));  break; 
-#endif
 		// ANI data8
 		case 0xe6: i8080_And(c, Op8(c)); break; 
 
@@ -421,13 +335,8 @@ void i8080_Execute(i8080* c)
 		case 0xac: i8080_Xor(c, c->HL.h); break;
 		case 0xad: i8080_Xor(c, c->HL.l); break;
 		case 0xaf: i8080_Xor(c, c->A); 	  break;
-#if MEM_OLD
-		case 0xae: 
-			i8080_Xor(c, c->memory[c->HL.w]);  break;
-#else
 		case 0xae: 
 			i8080_Xor(c, c->MemRead(c->HL.w));  break;
-#endif
 		// XRI data8
 		case 0xee: i8080_Xor(c, Op8(c)); break; 
 
@@ -439,13 +348,8 @@ void i8080_Execute(i8080* c)
 		case 0xb4: i8080_Or(c, c->HL.h); break;
 		case 0xb5: i8080_Or(c, c->HL.l); break;
 		case 0xb7: i8080_Or(c, c->A); 	 break;
-#if MEM_OLD
-		case 0xb6: 
-			i8080_Or(c, c->memory[c->HL.w]);  break; 
-#else 
 		case 0xb6: 
 			i8080_Or(c, c->MemRead(c->HL.w));  break; 
-#endif
 		// ORI data8
 		case 0xf6: i8080_Or(c,  Op8(c)); break; 
 
@@ -457,11 +361,8 @@ void i8080_Execute(i8080* c)
 		case 0xbc: i8080_Cmp(c, c->HL.h); break;
 		case 0xbd: i8080_Cmp(c, c->HL.l); break;
 		case 0xbf: i8080_Cmp(c, c->A); 	  break;
-#if MEM_OLD
-		case 0xbe: i8080_Cmp(c, c->memory[c->HL.w]); break;
-#else
 		case 0xbe: i8080_Cmp(c, c->MemRead(c->HL.w)); break;
-#endif
+
 		// CPI data8
 		case 0xfe: i8080_Cmp(c, Op8(c)); break; 
 
@@ -534,14 +435,10 @@ void i8080_Interrupt(i8080* c, u8 opcode) {
 }
 
 void i8080_PrintInstruction(i8080* c, u16 addr, FILE* output) {
-	u16 pc, operand, bytes_to_read;
+	u16 operand, bytes_to_read;
 	u8  opcode;
-	u8* memory;
 
-	pc = addr; 
-
-	memory = c->memory;
-	opcode = memory[pc];
+	opcode = c->MemRead(addr);
 
 	DisassemblyInfo entry = disass_table[opcode];
 
@@ -550,15 +447,15 @@ void i8080_PrintInstruction(i8080* c, u16 addr, FILE* output) {
 
 	switch (bytes_to_read) {
 		case 0: {
-			fprintf(output, "%04x:\t%s\n", pc, mneumonic);
+			fprintf(output, "%04x:\t%s\n", addr, mneumonic);
 		} break;
 		case 1: {
-			operand = memory[pc + 1]; 
-			fprintf(output, "%04x:\t%s%04x\n", pc, mneumonic, operand);
+			operand = c->MemRead(addr + 1); 
+			fprintf(output, "%04x:\t%s%04x\n", addr, mneumonic, operand);
 		} break;
 		case 2: {
-			operand = Pair(memory[pc + 2], memory[pc + 1]); 
-			fprintf(output, "%04x:\t%s%04x\n", pc, mneumonic, operand);
+			operand = Pair(c->MemRead(addr + 2), c->MemRead(addr + 1)); 
+			fprintf(output, "%04x:\t%s%04x\n", addr, mneumonic, operand);
 		} break;
 		default: fputs("--- Unable to print unknown instruction ---", stderr);
 	}
@@ -582,11 +479,11 @@ void i8080_Init(i8080* c) {
 }
 
 void i8080_PrintDebugInfo(i8080* c, FILE* stream) {
+#if 0
 	u32 Z, P, S, HL, M; 
 	i8080_GetZPS(c, &Z, &P, &S);
 
-	HL = Pair(c->HL.h, c->HL.l); 
-	M  = c->memory[HL]; 
+	M  = c->MemRead(HL.w); 
 
 #if 0
 	fprintf(stream, "Program counter:\t\t%04x\n", c->PC);
@@ -620,61 +517,46 @@ void i8080_PrintDebugInfo(i8080* c, FILE* stream) {
 		c->PC, PSW, Pair(c->BC.h, c->BC.l), Pair(c->DE.h, c->DE.l), Pair(c->HL.h, c->HL.l), c->SP, c->cycle_count, 
 		c->memory[c->PC], c->memory[c->PC + 1], c->memory[c->PC + 2], c->memory[c->PC + 3]);
 	//i8080_PrintInstruction(c, c->PC, stream);
+#endif
 }
-
 
 void i8080_StackPush(i8080* c, u16 data) {
 	c->SP -= 2;
-#if MEM_OLD
-	c->memory[c->SP + 1] = WordHiByte(data);
-	c->memory[c->SP] 	 = WordLoByte(data);
-#else
 	c->MemWrite(c->SP + 1, WordHiByte(data));
 	c->MemWrite(c->SP,     WordLoByte(data));
-#endif
 }
 
 u16 i8080_StackPop(i8080* c) {
-#if MEM_OLD
-	u16 data = Pair(c->memory[c->SP + 1], c->memory[c->SP]);
-#else
 	u16 data = Pair(c->MemRead(c->SP + 1), c->MemRead(c->SP));
-#endif
 	c->SP += 2;
 	return data; 
 }
 
 void i8080_Shld(i8080* c, u16 addr) {
-#if MEM_OLD
-	c->memory[addr + 1] = c->HL.h;
-	c->memory[addr] 	= c->HL.l;
-#else 
 	c->MemWrite(addr + 1, c->HL.h);
 	c->MemWrite(addr, c->HL.l);
-#endif
 }
 void i8080_Lhld(i8080* c, u16 addr) {
-#if MEM_OLD
-	c->HL.h = c->memory[addr + 1]; 
-	c->HL.l = c->memory[addr];
-#else 
 	c->HL.h = c->MemRead(addr + 1);
 	c->HL.l = c->MemRead(addr);
-#endif
 }
 
-void i8080_Inr(i8080* c, u8* reg) {
-	(*reg)++;
+u8 i8080_Inr(i8080* c, u8 reg) {
+	reg++;
 
-	c->flag_ac = ((*reg & 0xF) == 0);
-	i8080_SetZPS(c, *reg);
+	c->flag_ac = ((reg & 0xF) == 0);
+	i8080_SetZPS(c, reg);
+
+	return reg;
 }
 
-void i8080_Dcr(i8080* c, u8* reg) {
-	(*reg)--;
+u8 i8080_Dcr(i8080* c, u8 reg) {
+	reg--;
 
-	c->flag_ac = !((*reg & 0xF) == 0xF);
-	i8080_SetZPS(c, *reg);
+	c->flag_ac = !((reg & 0xF) == 0xF);
+	i8080_SetZPS(c, reg);
+
+	return reg; 
 }
 
 // @Todo: Get rid of this function. 
@@ -846,21 +728,11 @@ void i8080_Xthl(i8080* c) {
 	H = c->HL.h;
 	L = c->HL.l;
 
-#if MEM_OLD
-	c->HL.h = c->memory[c->SP + 1];
-	c->HL.l = c->memory[c->SP];
-#else 
 	c->HL.h = c->MemRead(c->SP + 1);
 	c->HL.l = c->MemRead(c->SP);
-#endif
 
-#if MEM_OLD
-	c->memory[c->SP + 1] = H;
-	c->memory[c->SP] 	 = L;
-#else 
 	c->MemWrite(c->SP + 1, H);
 	c->MemWrite(c->SP, L);
-#endif
 }
 
 void i8080_Xchg(i8080* c) {
@@ -908,24 +780,14 @@ void i8080_RetCond(i8080* c, bool condition) {
 }
 
 u8 Op8(i8080* c) {
-#if MEM_OLD
-	return c->memory[c->PC++]; 
-#else 
 	return c->MemRead(c->PC++); 
-#endif 
 }
 
 u16 Op16(i8080* c) {
 	u8 operand_h, operand_l; 
 
-#if MEM_OLD
-	operand_h = c->memory[c->PC + 1];
-	operand_l = c->memory[c->PC];
-#else 
 	operand_h = c->MemRead(c->PC + 1);
 	operand_l = c->MemRead(c->PC);
-#endif
-
 	c->PC += 2;
 
 	return Pair(operand_h, operand_l);

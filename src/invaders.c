@@ -4,7 +4,6 @@
 #include <stdlib.h>
 
 #include "i8080.h"
-#include "gl40.h"
 #include "SDL.h"
 
 #undef main
@@ -45,12 +44,12 @@ u8 Invaders_MemRead(u16 addr) {
 	if (addr >= 0x4000 && addr <= 0x6000) {
 		addr -= 0x2000;
 	}
-	return cpu.memory[addr];
+	return memory[addr];
 }
 
 void Invaders_MemWrite(u16 addr, u8 value) {
 	if (addr >= 0x2000 && addr <= 0x6000) {
-		cpu.memory[addr] = value;
+		memory[addr] = value;
 	}
 }
 
@@ -187,7 +186,7 @@ void Invaders_UpdateScreenBuffer() {
 	for (int i = 0; i < 0x1C00; ++i) {
 		int row = (i * 8) / 256;
 		int row_byte_index = (i * 8) % 256;
-		u8  byte = cpu.memory[VRAM_START + i]; 
+		u8  byte = memory[VRAM_START + i]; 
 
 		// For each bit in the byte...
 		for (u8 bit = 0; bit < 8; ++bit) {
@@ -272,14 +271,13 @@ int main(int argc, char** argv) {
 	if (!Invaders_Init()) return 1; 
 
 	i8080_Init(&cpu);
-	cpu.memory = memory; 
 
 	cpu.MemRead   = Invaders_MemRead;
 	cpu.MemWrite  = Invaders_MemWrite;
 	cpu.PortRead  = Invaders_PortRead;
 	cpu.PortWrite = Invaders_PortWrite;
 
-	LoadROM(cpu.memory, 0, "../invaders.rom");
+	LoadROM(memory, 0, "../invaders.rom");
 
 	Invaders_UpdateScreenBuffer();
 
