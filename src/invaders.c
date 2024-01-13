@@ -18,10 +18,8 @@
 #define MEM_SIZE   0x4000
 #define VRAM_START 0x2400
 
-// @Todo: Union?
 typedef struct ShiftRegister {
-	u8 lo;
-	u8 hi; 
+	u8 lo, hi; 
 	u8 offset; 
 } ShiftRegister;
 
@@ -31,10 +29,10 @@ SDL_Texture*  screen_texture;
 
 // @Temp: These can easily all be local variables passed to functions. 
 i8080 cpu; 
-// @Todo: No longer needs to be a member of the cpu context!
 u8    memory[MEM_SIZE];
 u8    ports[2]; 
-u32   screen_buffer[SCREEN_HEIGHT][SCREEN_WIDTH]; // Each element is 32 bits in order to store RGBA data.
+// Each element is 32 bits in order to store RGBA data. (Note how height and width flipped)!
+u32   screen_buffer[SCREEN_HEIGHT][SCREEN_WIDTH]; 
 ShiftRegister shift_reg; 
 
 u8 Invaders_MemRead(u16 addr) {
@@ -219,7 +217,7 @@ void Invaders_Render() {
 }
 
 
-void Invaders_Update(i8080* cpu, float dt) {
+void Invaders_EmulateCPU(i8080* cpu, float dt) {
 	static u8 next_interrupt = 0xcf;
 	/* Need to execute a certain number of cycles before giving time to other hardware.
 	   We do this by counting cumulated cycles, moving onto other hardware when we reach
@@ -245,8 +243,11 @@ void Invaders_Update(i8080* cpu, float dt) {
 
 	while (cycles < cycles_to_execute) {
 		cycles_old = cpu->cycle_count; 
-
-		//i8080_PrintInstruction(cpu, cpu->PC, stdout);
+		//printf("%d\n", cpu->MemRead(0x20C0));
+		if (cpu->PC == 0x0ab1) {
+			cpu->PC = 0x0b05;
+		}
+		i8080_PrintInstruction(cpu, cpu->PC, stdout);
 		i8080_Execute(cpu);
 		cycles_new = cpu->cycle_count; 
 		cycles += (cycles_new - cycles_old); 
@@ -294,6 +295,7 @@ int main(int argc, char** argv) {
 			//Invaders_ProcessInput(e);
 		}
 
+		// @Todo: time values don't need to be floats; SDL_GetTicks() returns an integer. 
 		ct = (float) SDL_GetTicks();
 		dt = (ct - pt) / 1000.0f; 
 		pt = ct; 
@@ -309,7 +311,7 @@ int main(int argc, char** argv) {
 
 		*/
 
-		Invaders_Update(&cpu, dt);  // @Note: I don't like this name. This works better for a game than an emulator. 
+		Invaders_EmulateCPU(&cpu, dt);  
 		Invaders_Render();
 	}
 
@@ -319,3 +321,16 @@ int main(int argc, char** argv) {
 
 	return 0;
 }
+
+/*
+
+	The game is never getting past the splash screen sequence's one second delay. (addr: 0AF3)
+
+	Turns out in the OneSecDelay routine, a NOP is in place of where a JMP to WaitOnDelay should be!
+	After this absurd NOP, the game jumps back to 18d4 (the init routine!!!). 
+
+	In summary: for some reason, in OneSecDelay (0AB1), the code is suddenly at address 0002, at which
+	there's a NOP, then a JMP to 18d4.
+
+
+*/

@@ -9,7 +9,7 @@ set SDL=C:\lib\SDL2-2.28.3
 
 set includes=/I C:\lib\SDL2-2.28.3\include
 set compiler_flags=/nologo /DEBUG /W3 /wd4996 /Zi /FC /Feinvaders.exe
-set libs=/link %SDL%\lib\x64\SDL2.lib opengl32.lib
+set libs=/link %SDL%\lib\x64\SDL2.lib
 
 pushd %loc%
 cl %compiler_flags% ..\src\i8080.c ..\src\invaders.c %includes% %libs% 
