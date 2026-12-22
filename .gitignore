@@ -1,3 +1,4 @@
 build
 *.txt
-
+_tmp
+CLAUDE.local.md
