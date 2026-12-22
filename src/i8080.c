@@ -25,64 +25,66 @@ u8 opcode_cycles[256] = {
 // @Todo: Improve mneumonic formatting (remove hashes, add tabs)
 DisassemblyInfo disass_table[] = {
 	{ "NOP", 0 }, { "LXI B,#", 2 }, { "STAX B", 0 }, { "INX B", 0 },
-    { "INR B", 0 }, { "DCR B", 0 }, { "MVI B,#", 1 } , { "RLC" , 0 }, { "???", 0 }, 
-	{ "DAD B", 0 }, { "LDAX B", 0 }, { "DCX B", 0 }, { "INR C", 0 }, { "DCR C", 0 }, 
-	{ "MVI C,#", 1 }, { "RRC", 0 }, { "???", 0 }, { "LXI D,#", 2 }, { "STAX D", 0 }, 
+    { "INR B", 0 }, { "DCR B", 0 }, { "MVI B,#", 1 } , { "RLC" , 0 }, { "???", 0 },
+	{ "DAD B", 0 }, { "LDAX B", 0 }, { "DCX B", 0 }, { "INR C", 0 }, { "DCR C", 0 },
+	{ "MVI C,#", 1 }, { "RRC", 0 }, { "???", 0 }, { "LXI D,#", 2 }, { "STAX D", 0 },
 	{ "INX D", 0 }, {"INR D", 0 }, { "DCR D", 0 }, { "MVI D,#", 1 }, { "RAL", 0 },
-	{ "???", 0 }, { "DAD D", 0 }, { "LDAX D", 0 }, { "DCX D", 0 }, { "INR E", 0 }, 
-	{ "DCR E", 0 }, { "MVI E,#", 1 }, { "RAR", 0 }, { "???", 0 }, { "LXI H,#", 2 }, 
-	{ "SHLD", 2 }, { "INX H", 0 }, { "INR H", 0 }, { "DCR H", 0 },  { "MVI H,#", 1 },  
+	{ "???", 0 }, { "DAD D", 0 }, { "LDAX D", 0 }, { "DCX D", 0 }, { "INR E", 0 },
+	{ "DCR E", 0 }, { "MVI E,#", 1 }, { "RAR", 0 }, { "???", 0 }, { "LXI H,#", 2 },
+	{ "SHLD", 2 }, { "INX H", 0 }, { "INR H", 0 }, { "DCR H", 0 },  { "MVI H,#", 1 },
 	{ "DAA", 0 }, { "???", 0 }, { "DAD H", 0 }, { "LHLD", 2 }, { "DCX H", 0 },
-    { "INR L", 0 }, { "DCR L", 0 }, { "MVI L,#", 1 },  { "CMA", 0 }, { "???", 0 }, 
-	{ "LXI SP,#", 2 }, { "STA $", 2 }, { "INX SP", 0 }, { "INR M", 0 }, { "DCR M", 0 }, 
-	{ "MVI M,#", 1 }, { "STC", 0 }, { "???", 0 }, { "DAD SP", 0 }, { "LDA $", 2 }, 
-	{ "DCX SP", 0 }, { "INR A", 0 }, { "DCR A",  0 }, { "MVI A,#", 1 }, { "CMC", 0 }, 
-	{ "MOV B,B", 0 }, { "MOV B,C", 0 }, { "MOV B,D", 0 }, { "MOV B,E", 0 }, 
-	{ "MOV B,H",  0}, { "MOV B,L", 0 }, { "MOV B,M", 0 }, { "MOV B,A", 0 }, { "MOV C,B", 0 }, 
-	{ "MOV C,C", 0 }, { "MOV C,D", 0 }, { "MOV C,E", 0 }, { "MOV C,H", 0 }, { "MOV C,L", 0 }, 
-	{ "MOV C,M", 0 }, { "MOV C,A", 0 }, { "MOV D,B", 0 }, { "MOV D,C", 0 }, { "MOV D,D", 0 }, 
+    { "INR L", 0 }, { "DCR L", 0 }, { "MVI L,#", 1 },  { "CMA", 0 }, { "???", 0 },
+	{ "LXI SP,#", 2 }, { "STA $", 2 }, { "INX SP", 0 }, { "INR M", 0 }, { "DCR M", 0 },
+	{ "MVI M,#", 1 }, { "STC", 0 }, { "???", 0 }, { "DAD SP", 0 }, { "LDA $", 2 },
+	{ "DCX SP", 0 }, { "INR A", 0 }, { "DCR A",  0 }, { "MVI A,#", 1 }, { "CMC", 0 },
+	{ "MOV B,B", 0 }, { "MOV B,C", 0 }, { "MOV B,D", 0 }, { "MOV B,E", 0 },
+	{ "MOV B,H",  0}, { "MOV B,L", 0 }, { "MOV B,M", 0 }, { "MOV B,A", 0 }, { "MOV C,B", 0 },
+	{ "MOV C,C", 0 }, { "MOV C,D", 0 }, { "MOV C,E", 0 }, { "MOV C,H", 0 }, { "MOV C,L", 0 },
+	{ "MOV C,M", 0 }, { "MOV C,A", 0 }, { "MOV D,B", 0 }, { "MOV D,C", 0 }, { "MOV D,D", 0 },
 	{ "MOV D,E", 0 }, { "MOV D,H", 0 }, { "MOV D,L", 0 }, { "MOV D,M", 0 }, { "MOV D,A", 0 },
-    { "MOV E,B", 0 }, { "MOV E,C", 0 }, { "MOV E,D", 0 }, { "MOV E,E", 0 }, { "MOV E,H", 0 }, 
-	{ "MOV E,L", 0 }, { "MOV E,M", 0 }, { "MOV E,A", 0 }, { "MOV H,B", 0 }, { "MOV H,C", 0 }, 
-	{ "MOV H,D", 0 }, { "MOV H,E", 0 }, { "MOV H,H", 0 }, { "MOV H,L", 0 }, { "MOV H,M", 0 }, 
-	{ "MOV H,A", 0 }, { "MOV L,B", 0 }, { "MOV L,C", 0 }, { "MOV L,D", 0 }, { "MOV L,E", 0 }, 
-	{ "MOV L,H", 0 }, { "MOV L,L", 0 }, { "MOV L,M", 0 }, { "MOV L,A", 0 }, { "MOV M,B", 0 }, 
-	{ "MOV M,C", 0 }, { "MOV M,D", 0 }, { "MOV M,E", 0 }, { "MOV M,H", 0 }, { "MOV M,L", 0 }, 
-	{ "HLT", 0 }, { "MOV M,A", 0 }, { "MOV A,B", 0 }, { "MOV A,C", 0 }, { "MOV A,D", 0 }, 
-	{ "MOV A,E", 0 }, { "MOV A,H", 0 }, { "MOV A,L", 0 }, { "MOV A,M", 0 }, { "MOV A,A", 0 }, { "ADD B", 0 }, 
-	{ "ADD C", 0 }, { "ADD D", 0 }, { "ADD E", 0 }, { "ADD H", 0 }, { "ADD L", 0 }, { "ADD M", 0 }, 
-	{ "ADD A", 0 }, { "ADC B", 0 }, { "ADC C", 0 }, { "ADC D", 0 }, { "ADC E", 0 }, { "ADC H", 0 }, 
-	{ "ADC L", 0 }, { "ADC M", 0 }, { "ADC A", 0 }, { "SUB B", 0 }, { "SUB C", 0 }, { "SUB D", 0 }, 
-	{ "SUB E", 0 }, { "SUB H", 0 }, { "SUB L", 0 }, { "SUB M", 0 }, { "SUB A", 0 }, { "SBB B", 0 }, 
-	{ "SBB C", 0 }, { "SBB D", 0 }, { "SBB E", 0 }, { "SBB H", 0 }, { "SBB L", 0 }, { "SBB M", 0 }, 
-	{ "SBB A", 0 }, { "ANA B", 0 }, { "ANA C", 0 }, { "ANA D", 0 }, { "ANA E", 0 }, { "ANA H", 0 }, 
-	{ "ANA L", 0 }, { "ANA M", 0 }, { "ANA A", 0 }, { "XRA B", 0 }, { "XRA C", 0 }, { "XRA D", 0 }, 
-	{ "XRA E", 0 }, { "XRA H", 0 }, { "XRA L", 0 }, { "XRA M", 0 }, { "XRA A", 0 }, { "ORA B", 0 }, 
-	{ "ORA C", 0 }, { "ORA D", 0 }, { "ORA E", 0 }, { "ORA H", 0 }, { "ORA L", 0 }, { "ORA M", 0 }, 
-	{ "ORA A", 0 }, { "CMP B", 0 }, { "CMP C", 0 }, { "CMP D", 0 }, { "CMP E", 0 }, { "CMP H", 0 }, 
-	{ "CMP L", 0 }, { "CMP M", 0 }, { "CMP A", 0 }, { "RNZ", 0 }, { "POP B", 0 }, { "JNZ $", 2 }, 
-	{ "JMP $", 2 }, { "CNZ $", 2 },  { "PUSH B", 0 }, { "ADI #", 1 }, { "RST 0", 0 }, { "RZ", 0 }, 
-	{ "RET", 0 }, {  "JZ $", 2 }, { "???", 0 }, { "CZ $", 2 }, { "CALL $", 2 },  { "ACI #", 1 }, 
-	{ "RST 1", 0 },  { "RNC", 0 }, { "POP D", 0 }, { "JNC $", 2 }, { "OUT ", 1 }, { "CNC $", 2 }, 
-	{ "PUSH D", 0 }, { "SUI #", 1 }, { "RST 2", 0 }, { "RC", 0 }, { "???", 0 }, { "JC $", 2 }, 
-	{ "IN ", 1 }, { "CC $", 2 }, { "???", 0 }, { "SBI #", 1 }, { "RST 3", 0 }, { "RPO", 0 }, 
-	{ "POP H", 0 }, { "JPO $", 2 }, { "XTHL", 0 },  { "CPO $", 2 }, { "PUSH H", 0 }, { "ANI #", 1 }, 
-	{ "RST 4", 0 }, { "RPE", 0 }, { "PCHL", 0 }, { "JPE $", 2 }, { "XCHG", 0 }, { "CPE $", 2 }, 
-	{ "???", 0 }, { "XRI #", 1 }, { "RST 5", 0 }, { "RP", 0 }, { "POP PSW", 0 }, { "JP $", 2 }, 
-	{ "DI", 0 }, { "CP $", 2 }, { "PUSH PSW", 0 }, { "ORI #", 1 }, { "RST 6", 0 }, { "RM", 0 }, 
+    { "MOV E,B", 0 }, { "MOV E,C", 0 }, { "MOV E,D", 0 }, { "MOV E,E", 0 }, { "MOV E,H", 0 },
+	{ "MOV E,L", 0 }, { "MOV E,M", 0 }, { "MOV E,A", 0 }, { "MOV H,B", 0 }, { "MOV H,C", 0 },
+	{ "MOV H,D", 0 }, { "MOV H,E", 0 }, { "MOV H,H", 0 }, { "MOV H,L", 0 }, { "MOV H,M", 0 },
+	{ "MOV H,A", 0 }, { "MOV L,B", 0 }, { "MOV L,C", 0 }, { "MOV L,D", 0 }, { "MOV L,E", 0 },
+	{ "MOV L,H", 0 }, { "MOV L,L", 0 }, { "MOV L,M", 0 }, { "MOV L,A", 0 }, { "MOV M,B", 0 },
+	{ "MOV M,C", 0 }, { "MOV M,D", 0 }, { "MOV M,E", 0 }, { "MOV M,H", 0 }, { "MOV M,L", 0 },
+	{ "HLT", 0 }, { "MOV M,A", 0 }, { "MOV A,B", 0 }, { "MOV A,C", 0 }, { "MOV A,D", 0 },
+	{ "MOV A,E", 0 }, { "MOV A,H", 0 }, { "MOV A,L", 0 }, { "MOV A,M", 0 }, { "MOV A,A", 0 }, { "ADD B", 0 },
+	{ "ADD C", 0 }, { "ADD D", 0 }, { "ADD E", 0 }, { "ADD H", 0 }, { "ADD L", 0 }, { "ADD M", 0 },
+	{ "ADD A", 0 }, { "ADC B", 0 }, { "ADC C", 0 }, { "ADC D", 0 }, { "ADC E", 0 }, { "ADC H", 0 },
+	{ "ADC L", 0 }, { "ADC M", 0 }, { "ADC A", 0 }, { "SUB B", 0 }, { "SUB C", 0 }, { "SUB D", 0 },
+	{ "SUB E", 0 }, { "SUB H", 0 }, { "SUB L", 0 }, { "SUB M", 0 }, { "SUB A", 0 }, { "SBB B", 0 },
+	{ "SBB C", 0 }, { "SBB D", 0 }, { "SBB E", 0 }, { "SBB H", 0 }, { "SBB L", 0 }, { "SBB M", 0 },
+	{ "SBB A", 0 }, { "ANA B", 0 }, { "ANA C", 0 }, { "ANA D", 0 }, { "ANA E", 0 }, { "ANA H", 0 },
+	{ "ANA L", 0 }, { "ANA M", 0 }, { "ANA A", 0 }, { "XRA B", 0 }, { "XRA C", 0 }, { "XRA D", 0 },
+	{ "XRA E", 0 }, { "XRA H", 0 }, { "XRA L", 0 }, { "XRA M", 0 }, { "XRA A", 0 }, { "ORA B", 0 },
+	{ "ORA C", 0 }, { "ORA D", 0 }, { "ORA E", 0 }, { "ORA H", 0 }, { "ORA L", 0 }, { "ORA M", 0 },
+	{ "ORA A", 0 }, { "CMP B", 0 }, { "CMP C", 0 }, { "CMP D", 0 }, { "CMP E", 0 }, { "CMP H", 0 },
+	{ "CMP L", 0 }, { "CMP M", 0 }, { "CMP A", 0 }, { "RNZ", 0 }, { "POP B", 0 }, { "JNZ $", 2 },
+	{ "JMP $", 2 }, { "CNZ $", 2 },  { "PUSH B", 0 }, { "ADI #", 1 }, { "RST 0", 0 }, { "RZ", 0 },
+	{ "RET", 0 }, {  "JZ $", 2 }, { "???", 0 }, { "CZ $", 2 }, { "CALL $", 2 },  { "ACI #", 1 },
+	{ "RST 1", 0 },  { "RNC", 0 }, { "POP D", 0 }, { "JNC $", 2 }, { "OUT ", 1 }, { "CNC $", 2 },
+	{ "PUSH D", 0 }, { "SUI #", 1 }, { "RST 2", 0 }, { "RC", 0 }, { "???", 0 }, { "JC $", 2 },
+	{ "IN ", 1 }, { "CC $", 2 }, { "???", 0 }, { "SBI #", 1 }, { "RST 3", 0 }, { "RPO", 0 },
+	{ "POP H", 0 }, { "JPO $", 2 }, { "XTHL", 0 },  { "CPO $", 2 }, { "PUSH H", 0 }, { "ANI #", 1 },
+	{ "RST 4", 0 }, { "RPE", 0 }, { "PCHL", 0 }, { "JPE $", 2 }, { "XCHG", 0 }, { "CPE $", 2 },
+	{ "???", 0 }, { "XRI #", 1 }, { "RST 5", 0 }, { "RP", 0 }, { "POP PSW", 0 }, { "JP $", 2 },
+	{ "DI", 0 }, { "CP $", 2 }, { "PUSH PSW", 0 }, { "ORI #", 1 }, { "RST 6", 0 }, { "RM", 0 },
 	{ "SPHL", 0 }, { "JM $", 2 }, { "EI", 0 }, { "CM $", 2 }, { "???", 0 }, { "CPI #", 1 }, { "RST 7", 0 }
 };
 
-void i8080_Execute(i8080* c) 
+void i8080_Execute(i8080* c)
 {
-	u8 opcode; 
+	u8 opcode;
 
 	if (c->serve_interrupt) {
 		opcode = c->interrupt_instr;
 		c->serve_interrupt = 0;
 		c->halted = 0;
+	} else if (c->halted) {
+		// @Note: Execute NOPs while halted so that cycles still pass and interrupts are still checked.
+		opcode = 0x00;
 	} else {
-		if (c->halted) return; 
 		opcode = c->MemRead(c->PC++);
 	}
 
@@ -141,7 +143,7 @@ void i8080_Execute(i8080* c)
 		case 0x24: c->HL.h = i8080_Inr(c, c->HL.h); break; // INR H
 		case 0x2c: c->HL.l = i8080_Inr(c, c->HL.l); break; // INR L
 		case 0x3c: c->A    = i8080_Inr(c, c->A);    break; // INR A
-		case 0x34: c->MemWrite(c->HL.w, 
+		case 0x34: c->MemWrite(c->HL.w,
 			i8080_Inr(c, c->MemRead(c->HL.w))); break; // INR M
 
 		case 0x05: c->BC.h = i8080_Dcr(c, c->BC.h); break; // DCR B
@@ -151,7 +153,7 @@ void i8080_Execute(i8080* c)
 		case 0x25: c->HL.h = i8080_Dcr(c, c->HL.h); break; // DCR H
 		case 0x2d: c->HL.l = i8080_Dcr(c, c->HL.l); break; // DCR L
 		case 0x3d: c->A    = i8080_Dcr(c, c->A);    break; // DCR A
-		case 0x35: c->MemWrite(c->HL.w, 
+		case 0x35: c->MemWrite(c->HL.w,
 			i8080_Dcr(c, c->MemRead(c->HL.w))); break; // DCR M
 
 		case 0x03: c->BC.w++; break; // INX B
@@ -178,24 +180,24 @@ void i8080_Execute(i8080* c)
 		case 0xd3: c->PortWrite(Op8(c), c->A); break;  // OUT data8
 
 		case 0x2f: c->A = ~c->A; 		     break; // CMA
-		case 0x3f: c->flag_cy = !c->flag_cy; break; // CMC 
+		case 0x3f: c->flag_cy = !c->flag_cy; break; // CMC
 		case 0x37: c->flag_cy = 1; 		     break; // STC
 
 		case 0x27: i8080_Daa(c); break; // DAA
 
 		// MOV B, reg8
-		case 0x40: c->BC.h = c->BC.h; break; 
-		case 0x41: c->BC.h = c->BC.l; break; 
-		case 0x42: c->BC.h = c->DE.h; break; 
-		case 0x43: c->BC.h = c->DE.l; break; 
-		case 0x44: c->BC.h = c->HL.h; break; 
-		case 0x45: c->BC.h = c->HL.l; break; 
-		case 0x47: c->BC.h = c->A; 	  break; 
-		case 0x46: c->BC.h = c->MemRead(c->HL.w); break; 
+		case 0x40: c->BC.h = c->BC.h; break;
+		case 0x41: c->BC.h = c->BC.l; break;
+		case 0x42: c->BC.h = c->DE.h; break;
+		case 0x43: c->BC.h = c->DE.l; break;
+		case 0x44: c->BC.h = c->HL.h; break;
+		case 0x45: c->BC.h = c->HL.l; break;
+		case 0x47: c->BC.h = c->A; 	  break;
+		case 0x46: c->BC.h = c->MemRead(c->HL.w); break;
 		// MOV C, reg8
-		case 0x48: c->BC.l = c->BC.h; break; 
-		case 0x49: c->BC.l = c->BC.l; break; 
-		case 0x4a: c->BC.l = c->DE.h; break; 
+		case 0x48: c->BC.l = c->BC.h; break;
+		case 0x49: c->BC.l = c->BC.l; break;
+		case 0x4a: c->BC.l = c->DE.h; break;
 		case 0x4b: c->BC.l = c->DE.l; break;
 		case 0x4c: c->BC.l = c->HL.h; break;
 		case 0x4d: c->BC.l = c->HL.l; break;
@@ -256,14 +258,14 @@ void i8080_Execute(i8080* c)
 		case 0x7e: c->A = c->MemRead(c->HL.w); break;
 
 		// MVI reg8, data8
-		case 0x06: c->BC.h = Op8(c); break; 
+		case 0x06: c->BC.h = Op8(c); break;
 		case 0x0e: c->BC.l = Op8(c); break;
 		case 0x16: c->DE.h = Op8(c); break;
 		case 0x1e: c->DE.l = Op8(c); break;
 		case 0x26: c->HL.h = Op8(c); break;
 		case 0x2e: c->HL.l = Op8(c); break;
 		case 0x3e: c->A    = Op8(c); break;
-		case 0x36: c->MemWrite(c->HL.w, Op8(c)); break; 
+		case 0x36: c->MemWrite(c->HL.w, Op8(c)); break;
 		// ADD reg8
 		case 0x80: i8080_Add(c, c->BC.h, 0); break;
 		case 0x81: i8080_Add(c, c->BC.l, 0); break;
@@ -274,19 +276,19 @@ void i8080_Execute(i8080* c)
 		case 0x87: i8080_Add(c, c->A, 0); 	 break;
 		case 0x86: i8080_Add(c, c->MemRead(c->HL.w), 0); break;
 		// ADI data8
-		case 0xc6: i8080_Add(c, Op8(c), 0); break; 
+		case 0xc6: i8080_Add(c, Op8(c), 0); break;
 
 		// ADC reg8
 		case 0x88: i8080_Add(c, c->BC.h, c->flag_cy); break;
 		case 0x89: i8080_Add(c, c->BC.l, c->flag_cy); break;
-		case 0x8a: i8080_Add(c, c->DE.h, c->flag_cy); break; 
+		case 0x8a: i8080_Add(c, c->DE.h, c->flag_cy); break;
 		case 0x8b: i8080_Add(c, c->DE.l, c->flag_cy); break;
 		case 0x8c: i8080_Add(c, c->HL.h, c->flag_cy); break;
 		case 0x8d: i8080_Add(c, c->HL.l, c->flag_cy); break;
 		case 0x8f: i8080_Add(c, c->A, c->flag_cy);    break;
 		case 0x8e: i8080_Add(c, c->MemRead(c->HL.w), c->flag_cy); break;
 		// ACI data8
-		case 0xce: i8080_Add(c, Op8(c), c->flag_cy); break; 
+		case 0xce: i8080_Add(c, Op8(c), c->flag_cy); break;
 
 		// SUB reg8
 		case 0x90: i8080_Sub(c, c->BC.h, 0); break;
@@ -296,10 +298,10 @@ void i8080_Execute(i8080* c)
 		case 0x94: i8080_Sub(c, c->HL.h, 0); break;
 		case 0x95: i8080_Sub(c, c->HL.l, 0); break;
 		case 0x97: i8080_Sub(c, c->A, 0); break;
-		case 0x96: 
+		case 0x96:
 			i8080_Sub(c, c->MemRead(c->HL.w), 0);  break;
 		// SUI data8
-		case 0xd6: i8080_Sub(c, Op8(c), 0);  break; 
+		case 0xd6: i8080_Sub(c, Op8(c), 0);  break;
 
 		// SBB reg8
 		case 0x98: i8080_Sub(c, c->BC.h, c->flag_cy); break;
@@ -309,23 +311,23 @@ void i8080_Execute(i8080* c)
 		case 0x9c: i8080_Sub(c, c->HL.h, c->flag_cy); break;
 		case 0x9d: i8080_Sub(c, c->HL.l, c->flag_cy); break;
 		case 0x9f: i8080_Sub(c, c->A, c->flag_cy); 	  break;
-		case 0x9e: 
+		case 0x9e:
 			i8080_Sub(c, c->MemRead(c->HL.w), c->flag_cy);  break;
 		// SBI data8
-		case 0xde: i8080_Sub(c, Op8(c), c->flag_cy); break; 
+		case 0xde: i8080_Sub(c, Op8(c), c->flag_cy); break;
 
 		// ANA reg8
-		case 0xa0: i8080_And(c, c->BC.h); break; 
-		case 0xa1: i8080_And(c, c->BC.l); break; 
-		case 0xa2: i8080_And(c, c->DE.h); break;  
-		case 0xa3: i8080_And(c, c->DE.l); break; 
-		case 0xa4: i8080_And(c, c->HL.h); break; 
-		case 0xa5: i8080_And(c, c->HL.l); break; 
-		case 0xa7: i8080_And(c, c->A); 	  break;  
-		case 0xa6: 							  
-			i8080_And(c, c->MemRead(c->HL.w));  break; 
+		case 0xa0: i8080_And(c, c->BC.h); break;
+		case 0xa1: i8080_And(c, c->BC.l); break;
+		case 0xa2: i8080_And(c, c->DE.h); break;
+		case 0xa3: i8080_And(c, c->DE.l); break;
+		case 0xa4: i8080_And(c, c->HL.h); break;
+		case 0xa5: i8080_And(c, c->HL.l); break;
+		case 0xa7: i8080_And(c, c->A); 	  break;
+		case 0xa6:
+			i8080_And(c, c->MemRead(c->HL.w));  break;
 		// ANI data8
-		case 0xe6: i8080_And(c, Op8(c)); break; 
+		case 0xe6: i8080_And(c, Op8(c)); break;
 
 		// XRA reg8
 		case 0xa8: i8080_Xor(c, c->BC.h); break;
@@ -335,10 +337,10 @@ void i8080_Execute(i8080* c)
 		case 0xac: i8080_Xor(c, c->HL.h); break;
 		case 0xad: i8080_Xor(c, c->HL.l); break;
 		case 0xaf: i8080_Xor(c, c->A); 	  break;
-		case 0xae: 
+		case 0xae:
 			i8080_Xor(c, c->MemRead(c->HL.w));  break;
 		// XRI data8
-		case 0xee: i8080_Xor(c, Op8(c)); break; 
+		case 0xee: i8080_Xor(c, Op8(c)); break;
 
 		// ORA reg8
 		case 0xb0: i8080_Or(c, c->BC.h); break;
@@ -348,12 +350,12 @@ void i8080_Execute(i8080* c)
 		case 0xb4: i8080_Or(c, c->HL.h); break;
 		case 0xb5: i8080_Or(c, c->HL.l); break;
 		case 0xb7: i8080_Or(c, c->A); 	 break;
-		case 0xb6: 
-			i8080_Or(c, c->MemRead(c->HL.w));  break; 
+		case 0xb6:
+			i8080_Or(c, c->MemRead(c->HL.w));  break;
 		// ORI data8
-		case 0xf6: i8080_Or(c,  Op8(c)); break; 
+		case 0xf6: i8080_Or(c,  Op8(c)); break;
 
-		// CMP reg8 
+		// CMP reg8
 		case 0xb8: i8080_Cmp(c, c->BC.h); break;
 		case 0xb9: i8080_Cmp(c, c->BC.l); break;
 		case 0xba: i8080_Cmp(c, c->DE.h); break;
@@ -364,7 +366,7 @@ void i8080_Execute(i8080* c)
 		case 0xbe: i8080_Cmp(c, c->MemRead(c->HL.w)); break;
 
 		// CPI data8
-		case 0xfe: i8080_Cmp(c, Op8(c)); break; 
+		case 0xfe: i8080_Cmp(c, Op8(c)); break;
 
 		case 0xc5: i8080_StackPush(c, c->BC.w);  break; // PUSH B
 		case 0xd5: i8080_StackPush(c, c->DE.w);  break; // PUSH D
@@ -410,14 +412,14 @@ void i8080_Execute(i8080* c)
 		case 0xfb: c->interrupt_enabled = 1; break; // EI
 		case 0x76: c->halted = 1; 			 break; // HLT
 
-		case 0xc7: i8080_Call(c, 0); break; // RST 0
-		case 0xcf: i8080_Call(c, 1); break; // RST 1
-		case 0xd7: i8080_Call(c, 2); break; // RST 2
-		case 0xdf: i8080_Call(c, 3); break; // RST 3
-		case 0xe7: i8080_Call(c, 4); break; // RST 4
-		case 0xef: i8080_Call(c, 5); break; // RST 5
-		case 0xf7: i8080_Call(c, 6); break; // RST 6
-		case 0xff: i8080_Call(c, 7); break; // RST 7
+		case 0xc7: i8080_RST(c, 0); break; // RST 0
+		case 0xcf: i8080_RST(c, 1); break; // RST 1
+		case 0xd7: i8080_RST(c, 2); break; // RST 2
+		case 0xdf: i8080_RST(c, 3); break; // RST 3
+		case 0xe7: i8080_RST(c, 4); break; // RST 4
+		case 0xef: i8080_RST(c, 5); break; // RST 5
+		case 0xf7: i8080_RST(c, 6); break; // RST 6
+		case 0xff: i8080_RST(c, 7); break; // RST 7
 
 		case 0xe3: i8080_Xthl(c); break; // XTHL
 		case 0xeb: i8080_Xchg(c); break; // XCHG
@@ -430,8 +432,8 @@ void i8080_Execute(i8080* c)
 }
 
 void i8080_Interrupt(i8080* c, u8 opcode) {
-	c->interrupt_instr = opcode; 
-	c->interrupt_pending = 1; 
+	c->interrupt_instr = opcode;
+	c->interrupt_pending = 1;
 }
 
 void i8080_PrintInstruction(i8080* c, u16 addr, FILE* output) {
@@ -450,11 +452,11 @@ void i8080_PrintInstruction(i8080* c, u16 addr, FILE* output) {
 			fprintf(output, "%04x:\t%s\n", addr, mneumonic);
 		} break;
 		case 1: {
-			operand = c->MemRead(addr + 1); 
+			operand = c->MemRead(addr + 1);
 			fprintf(output, "%04x:\t%s%04x\n", addr, mneumonic, operand);
 		} break;
 		case 2: {
-			operand = Pair(c->MemRead(addr + 2), c->MemRead(addr + 1)); 
+			operand = Pair(c->MemRead(addr + 2), c->MemRead(addr + 1));
 			fprintf(output, "%04x:\t%s%04x\n", addr, mneumonic, operand);
 		} break;
 		default: fputs("--- Unable to print unknown instruction ---", stderr);
@@ -468,9 +470,9 @@ void i8080_Init(i8080* c) {
 
 	// Create a table of precalculated flags: zero, sign, parity.
 	// Z, P, and S flags are stored in format 00000ZPS for now.
-	for (int i = 0; i < 256; ++i) 
+	for (int i = 0; i < 256; ++i)
 	{
-		Z = (!i ? 1 : 0); 
+		Z = (!i ? 1 : 0);
 		P = (Parity(i) ? 1 : 0);
 		S = (i & (1 << 7) ? 1 : 0);
 
@@ -480,10 +482,10 @@ void i8080_Init(i8080* c) {
 
 void i8080_PrintDebugInfo(i8080* c, FILE* stream) {
 #if 0
-	u32 Z, P, S, HL, M; 
+	u32 Z, P, S, HL, M;
 	i8080_GetZPS(c, &Z, &P, &S);
 
-	M  = c->MemRead(HL.w); 
+	M  = c->MemRead(HL.w);
 
 #if 0
 	fprintf(stream, "Program counter:\t\t%04x\n", c->PC);
@@ -494,15 +496,15 @@ void i8080_PrintDebugInfo(i8080* c, FILE* stream) {
 	fprintf(stream, "Stack pointer:\t\t\t%04x [%02x]\n", c->SP, Pair(c->memory[c->SP + 1], c->memory[c->SP]));
 
 	fprintf(stream, "Memory immediate:\t\t%02x\n", M);
-	fprintf(stream, "Registers (B/C/D/E/H/L/A):\t%02x %02x %02x %02x %02x %02x %02x\n", 
+	fprintf(stream, "Registers (B/C/D/E/H/L/A):\t%02x %02x %02x %02x %02x %02x %02x\n",
 		c->BC.h, c->BC.l, c->DE.h, c->DE.l, c->HL.h, c->HL.l, c->A);
 #if 0
-	fprintf(stream, "Flags (Z/P/S/C/AC):\t\t%02x %02x %02x %02x %02x\n", 
+	fprintf(stream, "Flags (Z/P/S/C/AC):\t\t%02x %02x %02x %02x %02x\n",
 		Z, P, S, c->flag_cy, c->flag_ac);
 #endif
 #endif
-	i8080_GetZPS(c, &Z, &P, &S); 
-	u8 flags = (S << 7) | (Z << 6) | (c->flag_ac << 4) | 
+	i8080_GetZPS(c, &Z, &P, &S);
+	u8 flags = (S << 7) | (Z << 6) | (c->flag_ac << 4) |
 		(P << 2) | (1 << 1) | (c->flag_cy);
 
 	u16 PSW = Pair(c->A, flags);
@@ -514,7 +516,7 @@ void i8080_PrintDebugInfo(i8080* c, FILE* stream) {
 	*/
 
 	fprintf(stream, "PC: %04X, AF: %04X, BC: %04X, DE: %04X, HL: %04X, SP: %04X, CYC: %lu\t(%02X %02X %02X %02X)\n",
-		c->PC, PSW, Pair(c->BC.h, c->BC.l), Pair(c->DE.h, c->DE.l), Pair(c->HL.h, c->HL.l), c->SP, c->cycle_count, 
+		c->PC, PSW, Pair(c->BC.h, c->BC.l), Pair(c->DE.h, c->DE.l), Pair(c->HL.h, c->HL.l), c->SP, c->cycle_count,
 		c->memory[c->PC], c->memory[c->PC + 1], c->memory[c->PC + 2], c->memory[c->PC + 3]);
 	//i8080_PrintInstruction(c, c->PC, stream);
 #endif
@@ -529,7 +531,7 @@ void i8080_StackPush(i8080* c, u16 data) {
 u16 i8080_StackPop(i8080* c) {
 	u16 data = Pair(c->MemRead(c->SP + 1), c->MemRead(c->SP));
 	c->SP += 2;
-	return data; 
+	return data;
 }
 
 void i8080_Shld(i8080* c, u16 addr) {
@@ -556,18 +558,18 @@ u8 i8080_Dcr(i8080* c, u8 reg) {
 	c->flag_ac = !((reg & 0xF) == 0xF);
 	i8080_SetZPS(c, reg);
 
-	return reg; 
+	return reg;
 }
 
-// @Todo: Get rid of this function. 
+// @Todo: Get rid of this function.
 void i8080_ADI(i8080* c, u8 imm) {
-	u16 result = c->A + imm; 
+	u16 result = c->A + imm;
 
 	c->flag_cy = (result & (1 << 8)) != 0;
 	c->flag_ac = ((result ^ c->A ^ imm) & (1 << 4)) != 0;
 	i8080_SetZPS(c, result & 0xFF);
 
-	c->A = result & 0xFF; 
+	c->A = result & 0xFF;
 }
 // @Todo: Get rid of this function.
 void i8080_ACI(i8080* c, u8 imm) {
@@ -577,17 +579,17 @@ void i8080_ACI(i8080* c, u8 imm) {
 	c->flag_ac = ((result ^ c->A ^ imm) & (1 << 4)) != 0;
 	i8080_SetZPS(c, result & 0xFF);
 
-	c->A = result & 0xFF; 
+	c->A = result & 0xFF;
 }
 
-// @Todo: Capitalization?
 void i8080_RST(i8080* c, int n) {
 	i8080_StackPush(c, c->PC);
-	i8080_Jmp(c, n << 3);
+	int addr = n << 3;
+	i8080_Jmp(c, addr);
 }
 
 // @Note: Shifting unsigned values in C does not *rotate* by default.
-// The bitwise ORing in these functions achieves this. 
+// The bitwise ORing in these functions achieves this.
 
 void i8080_Rlc(i8080* c) {
 	c->flag_cy = (c->A & (1 << 7)) != 0;
@@ -595,21 +597,21 @@ void i8080_Rlc(i8080* c) {
 }
 void i8080_Rrc(i8080* c) {
 	c->flag_cy = c->A & 1;
-	c->A = (c->A >> 1) | (c->flag_cy << 7); 
+	c->A = (c->A >> 1) | (c->flag_cy << 7);
 }
 void i8080_Ral(i8080* c) {
-	u8 carry = c->flag_cy; 
+	u8 carry = c->flag_cy;
 	c->flag_cy = (c->A & (1 << 7)) != 0;
-	c->A = (c->A << 1) | carry; 
+	c->A = (c->A << 1) | carry;
 }
 void i8080_Rar(i8080* c) {
-	u8 carry = c->flag_cy; 
+	u8 carry = c->flag_cy;
 	c->flag_cy = c->A & 1;
 	c->A = (c->A >> 1) | (carry << 7);
 }
 
 void i8080_Dad(i8080* c, u16 reg) {
-	u32 result = reg + c->HL.w; 
+	u32 result = reg + c->HL.w;
 
 	c->flag_cy = (result & (1 << 16)) != 0;
 	c->HL.w = result & 0xFFFF;
@@ -620,8 +622,8 @@ void i8080_PushPSW(i8080* c) {
 	u32 Z, P, S, flags;
 	u16 PSW;
 
-	i8080_GetZPS(c, &Z, &P, &S); 
-	flags = (S << 7) | (Z << 6) | (c->flag_ac << 4) | 
+	i8080_GetZPS(c, &Z, &P, &S);
+	flags = (S << 7) | (Z << 6) | (c->flag_ac << 4) |
 		(P << 2) | (1 << 1) | (c->flag_cy);
 
 	PSW = Pair(c->A, flags);
@@ -638,30 +640,30 @@ void i8080_PopPSW(i8080* c) {
 	c->A  = WordHiByte(PSW);
 	flags = WordLoByte(PSW);
 
-	// flags bits: 
+	// flags bits:
 	// 7	6	5	4	3	2	1	0
 	// S	Z	0   AC	0	P	1	C
 
 	c->flag_cy = (flags >> 0) & 1;
 	c->flag_ac = (flags >> 4) & 1;
 	Z 		   = (flags >> 6) & 1;
-	P 		   = (flags >> 2) & 1; 
+	P 		   = (flags >> 2) & 1;
 	S 		   = (flags >> 7) & 1;
 
 	c->flag_zps = (Z << 2) | (P << 1) | (S << 0);
 }
 
 void i8080_Daa(i8080* c) {
-	u8 a_lo = c->A & 0x0F; 
-	u8 a_hi = c->A >> 4; 
+	u8 a_lo = c->A & 0x0F;
+	u8 a_hi = c->A >> 4;
 
-	u8  add = 0; 
+	u8  add = 0;
 	u32 carry_temp = 0;
 
 	if (a_lo > 9 || c->flag_ac) add = 6;
 
 	if (a_hi > 9 || (a_hi >= 9 && a_lo > 9) || c->flag_cy) {
-		add |= (6 << 4); 
+		add |= (6 << 4);
 		carry_temp = 1;
 	}
 	i8080_ADI(c, add);
@@ -675,7 +677,7 @@ void i8080_Add(i8080* c, u8 value, u32 carry) {
 	c->flag_ac = ((result ^ c->A ^ value) & (1 << 4)) != 0;
 	i8080_SetZPS(c, result & 0xFF);
 
-	c->A = result & 0xFF; 
+	c->A = result & 0xFF;
 }
 
 void i8080_Sub(i8080* c, u8 value, u32 carry) {
@@ -685,7 +687,7 @@ void i8080_Sub(i8080* c, u8 value, u32 carry) {
 	c->flag_ac = !((result ^ c->A ^ value) & (1 << 4));
 	i8080_SetZPS(c, result & 0xFF);
 
-	c->A = result & 0xFF; 
+	c->A = result & 0xFF;
 }
 
 void i8080_And(i8080* c, u8 value) {
@@ -699,7 +701,7 @@ void i8080_And(i8080* c, u8 value) {
 }
 
 void i8080_Xor(i8080* c, u8 value) {
-	c->A ^= value; 
+	c->A ^= value;
 
 	c->flag_cy = 0;
 	c->flag_ac = 0;
@@ -715,7 +717,7 @@ void i8080_Or(i8080* c, u8 value) {
 }
 
 void i8080_Cmp(i8080* c, u8 value) {
-	u16 result = c->A - value; 
+	u16 result = c->A - value;
 
 	c->flag_cy = (result & (1 << 8)) != 0;
 	c->flag_ac = !((result ^ c->A ^ value) & (1 << 4));
@@ -737,11 +739,11 @@ void i8080_Xthl(i8080* c) {
 
 void i8080_Xchg(i8080* c) {
 	u8 H, L;
-	
+
 	H = c->HL.h;
 	L = c->HL.l;
 
-	c->HL.h = c->DE.h; 
+	c->HL.h = c->DE.h;
 	c->HL.l = c->DE.l;
 
 	c->DE.h = H;
@@ -749,7 +751,7 @@ void i8080_Xchg(i8080* c) {
 }
 
 void i8080_Jmp(i8080* c, u16 addr) {
-	c->PC = addr; 
+	c->PC = addr;
 }
 
 void i8080_JmpCond(i8080* c, u16 addr, bool condition) {
@@ -762,8 +764,8 @@ void i8080_Call(i8080* c, u16 addr) {
 }
 
 void i8080_CallCond(i8080* c, u16 addr, bool condition) {
-	if (condition) { 
-		i8080_Call(c, addr); 
+	if (condition) {
+		i8080_Call(c, addr);
 		c->cycle_count += 6;
 	}
 }
@@ -773,18 +775,18 @@ void i8080_Ret(i8080* c) {
 }
 
 void i8080_RetCond(i8080* c, bool condition) {
-	if (condition) {	
+	if (condition) {
 		i8080_Ret(c);
 		c->cycle_count += 6;
 	}
 }
 
 u8 Op8(i8080* c) {
-	return c->MemRead(c->PC++); 
+	return c->MemRead(c->PC++);
 }
 
 u16 Op16(i8080* c) {
-	u8 operand_h, operand_l; 
+	u8 operand_h, operand_l;
 
 	operand_h = c->MemRead(c->PC + 1);
 	operand_l = c->MemRead(c->PC);

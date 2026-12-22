@@ -6,9 +6,13 @@
 
 #define MNEUMONIC_LEN 16
 
+// @Todo: Move these outta here!
 typedef uint8_t  u8;
 typedef uint16_t u16;
 typedef uint32_t u32;
+typedef int b32;
+
+// @Todo: Nah.
 typedef enum { false, true } bool; 
 
 typedef union RegPair {
@@ -68,6 +72,7 @@ void i8080_PrintDebugInfo(i8080* c, FILE* stream);
 void i8080_Jmp(i8080* c, u16 addr);
 void i8080_Ret(i8080* c);
 void i8080_Call(i8080* c, u16 addr);
+void i8080_RST(i8080* c, int n);
 
 void i8080_JmpCond(i8080* c,  u16 addr, bool condition);
 void i8080_CallCond(i8080* c, u16 addr, bool condition);

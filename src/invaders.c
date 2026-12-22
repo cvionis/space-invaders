@@ -30,23 +30,28 @@ SDL_Texture*  screen_texture;
 // @Temp: These can easily all be local variables passed to functions. 
 i8080 cpu; 
 u8    memory[MEM_SIZE];
-u8    ports[2]; 
+u8    ports[3]; 
 // Each element is 32 bits in order to store RGBA data. (Note how height and width flipped)!
 u32   screen_buffer[SCREEN_HEIGHT][SCREEN_WIDTH]; 
 ShiftRegister shift_reg; 
 
-u8 Invaders_MemRead(u16 addr) {
-	// @Todo: See if you can remove conditional and use a mask instead.
+b32 should_quit; 
 
+u8 Invaders_MemRead(u16 addr) {
 	// RAM mirror
-	if (addr >= 0x4000 && addr <= 0x6000) {
+	if (addr >= 0x4000 && addr < 0x6000) {
 		addr -= 0x2000;
 	}
+	if (addr >= MEM_SIZE) return 0;
 	return memory[addr];
 }
 
 void Invaders_MemWrite(u16 addr, u8 value) {
-	if (addr >= 0x2000 && addr <= 0x6000) {
+	// RAM mirror
+	if (addr >= 0x4000 && addr < 0x6000) {
+		addr -= 0x2000;
+	}
+	if (addr >= 0x2000 && addr < MEM_SIZE) {
 		memory[addr] = value;
 	}
 }
@@ -76,7 +81,6 @@ u8 Invaders_PortRead(u8 port) {
 	return value;
 }
 
-// @Todo: Consider allowing yourself to pass a void pointer so you can avoid globals and pass shift_reg as arg
 void Invaders_PortWrite(u8 port, u8 value) {
 	switch (port) {
 		case 3:
@@ -98,7 +102,7 @@ void Invaders_PortWrite(u8 port, u8 value) {
 int Invaders_Init() {
 	int window_flags;
 
-	if (SDL_Init(SDL_INIT_VIDEO < 0)) {
+	if (SDL_Init(SDL_INIT_VIDEO) < 0) {
 		SDL_LogError(0, "Failed to initialize SDL subsystems.");
 		return 0;
 	}
@@ -130,24 +134,31 @@ int Invaders_Init() {
 	return 1;
 }
 
-void Invaders_ProcessInput(SDL_Event event) {
-	int key = event.key.keysym.sym; 
-
-	if (event.type == SDL_KEYDOWN) {
-		switch (key) {
-			case SDLK_c: 	  ports[1] |= (1 << 0); break; // COIN
-			case SDLK_RETURN: ports[1] |= (1 << 2); break; // P1 START
-			case SDLK_SPACE:  ports[1] |= (1 << 4); break; // FIRE
-			case SDLK_a:	  ports[1] |= (1 << 5); break; // LEFT
-			case SDLK_d:	  ports[1] |= (1 << 6); break; // RIGHT
+void Invaders_ProcessInput() {
+	SDL_Event event; 
+	while (SDL_PollEvent(&event)) {
+		if (event.type == SDL_QUIT) { 
+			should_quit = 1;
 		}
-	} else if (event.type == SDL_KEYUP) {
-		switch (key) {
-			case SDLK_c: 	  ports[1] &= 0xFE; break; // COIN
-			case SDLK_RETURN: ports[1] &= 0xFB; break; // P1 START
-			case SDLK_SPACE:  ports[1] &= 0xEF; break; // FIRE
-			case SDLK_a:	  ports[1] &= 0xDF; break; // LEFT
-			case SDLK_d:	  ports[1] &= 0xBF; break; // RIGHT
+
+		int key = event.key.keysym.sym; 
+
+		if (event.type == SDL_KEYDOWN) {
+			switch (key) {
+				case SDLK_c: 	  ports[1] |= (1 << 0); break; // COIN
+				case SDLK_RETURN: ports[1] |= (1 << 2); break; // P1 START
+				case SDLK_SPACE:  ports[1] |= (1 << 4); break; // FIRE
+				case SDLK_a:	  ports[1] |= (1 << 5); break; // LEFT
+				case SDLK_d:	  ports[1] |= (1 << 6); break; // RIGHT
+			}
+		} else if (event.type == SDL_KEYUP) {
+			switch (key) {
+				case SDLK_c: 	  ports[1] &= 0xFE; break; // COIN
+				case SDLK_RETURN: ports[1] &= 0xFB; break; // P1 START
+				case SDLK_SPACE:  ports[1] &= 0xEF; break; // FIRE
+				case SDLK_a:	  ports[1] &= 0xDF; break; // LEFT
+				case SDLK_d:	  ports[1] &= 0xBF; break; // RIGHT
+			}
 		}
 	}
 }
@@ -190,13 +201,12 @@ void Invaders_UpdateScreenBuffer() {
 		for (u8 bit = 0; bit < 8; ++bit) {
 			int bit_set = (byte & (1 << bit));
 
-			if (bit_set) { 
-				// Flip coordinates counter-clockwise.
-				int col = row_byte_index + bit;
-				int ccw_row = SCREEN_HEIGHT - 1 - col;
-				int ccw_col = row;
-				screen_buffer[ccw_row][ccw_col] = 0xFFFFFFFF; // AABBGGRR
-			}
+			// Flip coordinates counter-clockwise.
+			int col = row_byte_index + bit;
+			int ccw_row = SCREEN_HEIGHT - 1 - col;
+			int ccw_col = row;
+			// @Note: Unset bits are written too, so that old pixels get erased.
+			screen_buffer[ccw_row][ccw_col] = (bit_set ? 0xFFFFFFFF : 0xFF000000); // AABBGGRR
 		}
 	}
 }
@@ -243,17 +253,13 @@ void Invaders_EmulateCPU(i8080* cpu, float dt) {
 
 	while (cycles < cycles_to_execute) {
 		cycles_old = cpu->cycle_count; 
-		//printf("%d\n", cpu->MemRead(0x20C0));
-		if (cpu->PC == 0x0ab1) {
-			cpu->PC = 0x0b05;
-		}
-		i8080_PrintInstruction(cpu, cpu->PC, stdout);
+
 		i8080_Execute(cpu);
 		cycles_new = cpu->cycle_count; 
 		cycles += (cycles_new - cycles_old); 
 
 		// @Todo: Remove this code and replace it with something intuitive and readable.
-		// This is just temporary copypasta. 
+		// This is just temporary copypasta from another emulator.
 
 		// Generate interrupts
 	 	if (cpu->cycle_count >= CYCLES_PER_FRAME / 2) {
@@ -282,34 +288,27 @@ int main(int argc, char** argv) {
 
 	Invaders_UpdateScreenBuffer();
 
-	int should_quit; 
 	float dt, ct, pt; 
 
 	pt = (float) SDL_GetTicks();
 	should_quit = 0;
 
 	while (!should_quit) {
+		Invaders_ProcessInput();
+#if 0
 		SDL_Event e; 
 		while (SDL_PollEvent(&e)) {
-			if (e.type == SDL_QUIT) should_quit = 1;
+			if (e.type == SDL_QUIT) { 
+				should_quit = 1;
+			}
 			//Invaders_ProcessInput(e);
 		}
+#endif
 
 		// @Todo: time values don't need to be floats; SDL_GetTicks() returns an integer. 
 		ct = (float) SDL_GetTicks();
 		dt = (ct - pt) / 1000.0f; 
 		pt = ct; 
-
-		/*
-
-		Invaders_ProcessInput();
-		Invaders_EmulateCPU();		 // Execute instruction, generate interrupts.
-		Invaders_EmulateGraphics();  // Read from VRAM and update screen buffer.
-		Invaders_EmulateSounds();	 // This may be able to just be handled in portread.
-
-		// Render screen texture
-
-		*/
 
 		Invaders_EmulateCPU(&cpu, dt);  
 		Invaders_Render();
