@@ -13,7 +13,7 @@ typedef uint32_t u32;
 typedef int b32;
 
 // @Todo: Nah.
-typedef enum { false, true } bool; 
+typedef enum { false, true } bool;
 
 typedef union RegPair {
 	u16 w;
@@ -25,8 +25,8 @@ typedef struct DisassemblyInfo {
 	u16  bytes_to_read;
 } DisassemblyInfo;
 
-typedef u8   (*IOReadHandler)  (u8 port); 
-typedef void (*IOWriteHandler) (u8 port, u8 value); 
+typedef u8   (*IOReadHandler)  (u8 port);
+typedef void (*IOWriteHandler) (u8 port, u8 value);
 typedef u8   (*MemoryReadHandler)  (u16 addr);
 typedef void (*MemoryWriteHandler) (u16 addr, u8 value);
 
@@ -35,20 +35,20 @@ typedef struct i8080 {
 	RegPair  DE;
 	RegPair  HL;
 	u16 PC;
-	u16 SP; 
-	u8  A; 
+	u16 SP;
+	u8  A;
 
 	// @Todo: Store flags in a single value similar to that used in low nibble of PSW?
-	// Or in a flags struct/array consisting of either bit fields or uint8's. 
-	u32 flag_zps;  
-	u32 flag_cy; 	
-	u32 flag_ac; 	
+	// Or in a flags struct/array consisting of either bit fields or uint8's.
+	u32 flag_zps;
+	u32 flag_cy;
+	u32 flag_ac;
 
 	u8  interrupt_instr;
 	u32 interrupt_enabled;
-	u32 interrupt_pending; 
-	u32 serve_interrupt; 
-	u32 halted; 
+	u32 interrupt_pending;
+	u32 serve_interrupt;
+	u32 halted;
 
 	u32 cycle_count;
 	u32 instr_count;
@@ -60,7 +60,7 @@ typedef struct i8080 {
 	IOWriteHandler PortWrite;
 } i8080;
 
-// @Todo: Explicitly inline these. 
+// @Todo: Explicitly inline these.
 
 void i8080_Init(i8080* c);
 void i8080_Execute(i8080* c);
@@ -80,7 +80,7 @@ void i8080_RetCond(i8080* c, bool condition);
 
 void i8080_Add(i8080* c, u8 value, u32 carry);
 void i8080_Sub(i8080* c, u8 value, u32 carry);
-void i8080_Cmp(i8080* c, u8 value); 
+void i8080_Cmp(i8080* c, u8 value);
 
 void i8080_And(i8080* c, u8 value);
 void i8080_Xor(i8080* c, u8 value);
@@ -91,8 +91,8 @@ u16  i8080_StackPop(i8080* c);
 
 void i8080_Dad(i8080* c, u16 reg);
 
-void i8080_PushPSW(i8080* c); 
-void i8080_PopPSW(i8080* c); 
+void i8080_PushPSW(i8080* c);
+void i8080_PopPSW(i8080* c);
 
 void i8080_Shld(i8080* c, u16 addr);
 void i8080_Lhld(i8080* c, u16 addr);
@@ -100,10 +100,10 @@ void i8080_Lhld(i8080* c, u16 addr);
 u8 i8080_Inr(i8080* c, u8 reg);
 u8 i8080_Dcr(i8080* c, u8 reg);
 
-void i8080_Rlc(i8080* c); 
-void i8080_Rrc(i8080* c); 
-void i8080_Ral(i8080* c); 
-void i8080_Rar(i8080* c); 
+void i8080_Rlc(i8080* c);
+void i8080_Rrc(i8080* c);
+void i8080_Ral(i8080* c);
+void i8080_Rar(i8080* c);
 
 void i8080_Daa(i8080* c);
 
